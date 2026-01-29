@@ -100,71 +100,68 @@ const CaseStudyModal = ({ project, onClose }) => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            // Mobile: p-4 to show it's a card, Desktop: p-8
-            // Mobile: p-4 and safe-area handling.
-            className="fixed inset-0 z-[100] h-[100dvh] w-full flex items-center justify-center p-4 md:p-8 bg-black/80 backdrop-blur-md"
+            className="fixed inset-0 z-[100] flex items-center justify-center p-6 md:p-8 bg-black/80 backdrop-blur-md"
             onClick={onClose}
         >
             <motion.div
                 initial={{ scale: 0.9, y: 20 }}
                 animate={{ scale: 1, y: 0 }}
                 exit={{ scale: 0.9, y: 20 }}
-                // Mobile: max-h-[85vh] rounded-2xl. Desktop: max-h-[90vh] rounded-3xl
-                // Mobile: max-h-[85dvh] w-[90vw] to ensure it fits. Desktop: max-h-[90vh]
-                // Removed flex-col to allow standard flow scrolling. Added block.
-                className="bg-slate-900 border border-white/10 rounded-2xl md:rounded-3xl w-[90vw] md:w-full max-w-6xl max-h-[85dvh] md:max-h-[90vh] m-auto overflow-y-scroll overflow-x-hidden relative shadow-2xl shadow-cyan-500/10 custom-scrollbar block md:block touch-pan-y overscroll-contain"
-                style={{ WebkitOverflowScrolling: 'touch' }}
+                className="bg-slate-900 border border-white/10 rounded-3xl w-full max-w-lg md:max-w-6xl h-auto max-h-[85vh] md:max-h-[90vh] relative shadow-2xl shadow-cyan-500/10 flex flex-col overflow-hidden"
                 onClick={(e) => e.stopPropagation()}
             >
+                {/* Scrollable Content Container */}
+                <div
+                    className="w-full h-full overflow-y-auto overflow-x-hidden custom-scrollbar touch-pan-y overscroll-contain block md:block relative z-0"
+                    style={{ WebkitOverflowScrolling: 'touch' }}
+                >
+                    <div className="grid lg:grid-cols-2 gap-0 pb-12 md:pb-0">
+                        {/* Image Side */}
+                        <div className="relative h-48 md:h-56 lg:h-auto lg:min-h-[400px] shrink-0">
+                            <img
+                                src={project.image}
+                                alt={project.title}
+                                className="absolute inset-0 w-full h-full object-cover"
+                            />
+                            <div className={`absolute inset-0 bg-gradient-to-br ${project.color} mix-blend-overlay opacity-40`} />
+                            <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent lg:hidden" />
+                        </div>
+
+                        {/* Content Side */}
+                        <div className="p-5 pt-4 md:p-12 flex flex-col justify-center bg-slate-900">
+                            <span className={`inline-block px-2 py-0.5 text-xs md:text-xs font-bold uppercase tracking-widest rounded-full bg-white/5 text-white w-fit mb-2 md:mb-6 border border-white/10`}>
+                                {project.category}
+                            </span>
+
+                            <h2 className="text-2xl md:text-5xl font-black text-white mb-3 md:mb-6 leading-tight break-words">
+                                {project.title}
+                            </h2>
+
+                            <div className="space-y-3 md:space-y-8">
+                                <div>
+                                    <h4 className="text-cyan-400 font-bold uppercase tracking-widest text-xs md:text-sm mb-0.5 md:mb-2">The Challenge</h4>
+                                    <p className="text-slate-300 leading-relaxed text-sm md:text-lg break-words">{project.challenge}</p>
+                                </div>
+                                <div>
+                                    <h4 className="text-purple-400 font-bold uppercase tracking-widest text-xs md:text-sm mb-0.5 md:mb-2">The Solution</h4>
+                                    <p className="text-slate-300 leading-relaxed text-sm md:text-lg break-words">{project.solution}</p>
+                                </div>
+                                <div>
+                                    <h4 className="text-emerald-400 font-bold uppercase tracking-widest text-xs md:text-sm mb-0.5 md:mb-2">The Outcome</h4>
+                                    <p className="text-slate-300 leading-relaxed text-sm md:text-lg break-words">{project.outcome}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Fixed Close Button - Moved to end for DOM priority */}
                 <button
                     onClick={onClose}
-                    className="absolute top-3 right-3 md:top-6 md:right-6 z-50 p-3 md:p-2 rounded-full bg-black/50 hover:bg-white text-white hover:text-black transition-colors backdrop-blur-sm"
+                    className="absolute top-4 right-4 z-[100] p-2 rounded-full bg-black/50 hover:bg-white text-white hover:text-black transition-colors backdrop-blur-sm border border-white/20 shadow-xl"
                 >
                     <X size={20} />
                 </button>
-
-                <div className="grid lg:grid-cols-2 gap-0 pb-12 md:pb-0">
-                    {/* Image Side - Further shrink height on mobile */}
-                    {/* Image Side - Reduce height on mobile to save space */}
-                    <div className="relative h-48 md:h-56 lg:h-auto lg:min-h-[400px] shrink-0">
-                        <img
-                            src={project.image}
-                            alt={project.title}
-                            className="absolute inset-0 w-full h-full object-cover"
-                        />
-                        <div className={`absolute inset-0 bg-gradient-to-br ${project.color} mix-blend-overlay opacity-40`} />
-                        <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent lg:hidden" />
-                    </div>
-
-                    {/* Content Side - Reduce padding on mobile */}
-                    <div className="p-4 md:p-12 flex flex-col justify-center bg-slate-900">
-                        <span className={`inline-block px-2 py-0.5 text-xs md:text-xs font-bold uppercase tracking-widest rounded-full bg-white/5 text-white w-fit mb-2 md:mb-6 border border-white/10`}>
-                            {project.category}
-                        </span>
-
-                        {/* Smaller title on mobile */}
-                        <h2 className="text-2xl md:text-5xl font-black text-white mb-3 md:mb-6 leading-tight break-words">
-                            {project.title}
-                        </h2>
-
-                        <div className="space-y-3 md:space-y-8">
-                            <div>
-                                <h4 className="text-cyan-400 font-bold uppercase tracking-widest text-xs md:text-sm mb-0.5 md:mb-2">The Challenge</h4>
-                                <p className="text-slate-300 leading-relaxed text-sm md:text-lg break-words">{project.challenge}</p>
-                            </div>
-                            <div>
-                                <h4 className="text-purple-400 font-bold uppercase tracking-widest text-xs md:text-sm mb-0.5 md:mb-2">The Solution</h4>
-                                <p className="text-slate-300 leading-relaxed text-sm md:text-lg break-words">{project.solution}</p>
-                            </div>
-                            <div>
-                                <h4 className="text-emerald-400 font-bold uppercase tracking-widest text-xs md:text-sm mb-0.5 md:mb-2">The Outcome</h4>
-                                <p className="text-slate-300 leading-relaxed text-sm md:text-lg break-words">{project.outcome}</p>
-                            </div>
-                        </div>
-
-
-                    </div>
-                </div>
             </motion.div>
         </motion.div>
     );

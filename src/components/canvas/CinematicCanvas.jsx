@@ -11,6 +11,7 @@ const CinematicCanvas = () => {
                 camera={{ position: [0, 0, 5], fov: 45 }}
                 gl={{ antialias: false, powerPreference: "high-performance" }}
                 dpr={[1, 2]}
+                performance={{ min: 0.5 }}
             >
                 <Suspense fallback={null}>
                     <WorldController />

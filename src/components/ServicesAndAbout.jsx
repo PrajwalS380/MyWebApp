@@ -111,86 +111,92 @@ const ServiceModal = ({ service, onClose }) => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[1000] flex items-start md:items-center justify-center p-4 pt-4 md:p-8 bg-black/60 backdrop-blur-xl"
+            className="fixed inset-0 z-[1000] flex items-center justify-center p-6 md:p-8 bg-black/60 backdrop-blur-xl"
             onClick={onClose}
         >
             <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                className="bg-slate-900/90 border border-white/10 rounded-2xl md:rounded-3xl w-[90vw] md:w-full max-w-5xl max-h-[85dvh] md:max-h-[90vh] overflow-y-scroll overflow-x-hidden relative shadow-2xl shadow-cyan-500/10 custom-scrollbar block md:flex md:flex-row touch-pan-y overscroll-contain"
-                style={{ WebkitOverflowScrolling: 'touch' }}
+                initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.9, y: 20 }}
+                className="bg-slate-900/95 border border-white/10 rounded-3xl w-full max-w-lg md:max-w-5xl h-auto max-h-[85vh] md:max-h-[90vh] relative shadow-2xl shadow-cyan-500/10 flex flex-col overflow-hidden"
                 onClick={(e) => e.stopPropagation()}
             >
+                {/* Scrollable Content Container */}
+                <div
+                    className="w-full h-full overflow-y-auto overflow-x-hidden custom-scrollbar touch-pan-y overscroll-contain block md:flex md:flex-row relative z-0"
+                    style={{ WebkitOverflowScrolling: 'touch' }}
+                >
+                    {/* Left Side - Visual & Title */}
+                    <div className="w-full md:w-2/5 p-5 pt-12 md:p-12 relative overflow-hidden flex flex-col justify-start md:justify-between h-auto md:min-h-auto text-white shrink-0">
+                        {/* Background Gradient */}
+                        <div className="absolute inset-0 opacity-20" style={{ background: `linear-gradient(135deg, ${service.color}, transparent)` }} />
+
+                        <div className="relative z-10 pt-4 md:pt-0">
+                            <div className="w-12 h-12 md:w-16 md:h-16 mb-4 md:mb-8 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center backdrop-blur-md">
+                                {React.cloneElement(service.icon, { size: 28 })}
+                            </div>
+                            <h2 className="text-2xl md:text-5xl font-black tracking-tighter mb-2 md:mb-4 leading-none">{service.title}</h2>
+                            <p className="text-sm md:text-lg font-light opacity-80 border-l-2 pl-4 leading-snug" style={{ borderColor: service.color }}>{service.details?.tagline}</p>
+                        </div>
+
+                        <div className="relative z-10 mt-6 md:mt-12">
+                            <h4 className="text-[10px] md:text-xs font-bold uppercase tracking-widest opacity-50 mb-3 md:mb-4">Key Features</h4>
+                            <ul className="space-y-2 md:space-y-3">
+                                {service.details?.features.map((feature, i) => (
+                                    <li key={i} className="flex items-center gap-2 md:gap-3 text-xs md:text-sm font-medium">
+                                        <CheckCircle2 size={14} className="md:w-4 md:h-4" style={{ color: service.color }} />
+                                        {feature}
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    </div>
+
+                    {/* Right Side - Detailed Content */}
+                    <div className="w-full md:w-3/5 p-5 pt-0 pb-24 md:p-12 bg-black/20 flex flex-col justify-start md:justify-center h-auto">
+                        <div className="space-y-5 md:space-y-8">
+                            <div>
+                                <h3 className="text-base md:text-xl font-bold text-white mb-2 md:mb-3 flex items-center gap-2 md:gap-3">
+                                    <span className="p-1 rounded bg-red-500/10 text-red-400"><X size={14} className="md:w-4 md:h-4" /></span>
+                                    The Challenge
+                                </h3>
+                                <p className="text-slate-400 leading-relaxed text-xs md:text-base">
+                                    {service.details?.challenge}
+                                </p>
+                            </div>
+                            <div>
+                                <h3 className="text-base md:text-xl font-bold text-white mb-2 md:mb-3 flex items-center gap-2 md:gap-3">
+                                    <span className="p-1 rounded bg-green-500/10 text-green-400"><CheckCircle2 size={14} className="md:w-4 md:h-4" /></span>
+                                    The Solution
+                                </h3>
+                                <p className="text-slate-300 leading-relaxed text-xs md:text-base">
+                                    {service.details?.solution}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div className="mt-6 md:mt-12 pt-6 md:pt-8 border-t border-white/5">
+                            <a
+                                href="https://calendly.com/sumanixtechnologies/30min"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="bg-white text-black font-bold py-3 md:py-4 px-6 md:px-8 rounded-xl hover:bg-cyan-400 transition-colors w-full flex items-center justify-center gap-2 md:gap-3 uppercase tracking-wider text-xs md:text-sm"
+                            >
+                                Start Project <ChevronRight size={16} className="md:w-[18px] md:h-[18px]" />
+                            </a>
+                        </div>
+                        {/* Spacer for bottom scrolling */}
+                        <div className="h-10 w-full shrink-0 md:hidden" />
+                    </div>
+                </div>
+
+                {/* Fixed Close Button - Moved to end for DOM priority */}
                 <button
                     onClick={onClose}
-                    className="absolute top-6 right-6 z-20 p-3 md:p-2 rounded-full bg-black/50 hover:bg-white text-white hover:text-black transition-colors backdrop-blur-sm"
+                    className="absolute top-5 right-5 z-[100] p-2 rounded-full bg-slate-800/80 hover:bg-white text-white hover:text-black transition-colors backdrop-blur-md border border-white/20 shadow-xl"
                 >
-                    <X size={24} />
+                    <X size={20} className="md:w-6 md:h-6" />
                 </button>
-
-                {/* Left Side - Visual & Title */}
-                <div className="w-full md:w-2/5 p-6 md:p-12 relative overflow-hidden flex flex-col justify-start md:justify-between h-auto md:min-h-auto text-white shrink-0">
-                    {/* Background Gradient */}
-                    <div className="absolute inset-0 opacity-20" style={{ background: `linear-gradient(135deg, ${service.color}, transparent)` }} />
-
-                    <div className="relative z-10">
-                        <div className="w-16 h-16 mb-2 md:mb-8 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center backdrop-blur-md">
-                            {React.cloneElement(service.icon, { size: 40 })}
-                        </div>
-                        <h2 className="text-3xl md:text-5xl font-black tracking-tighter mb-4 leading-none">{service.title}</h2>
-                        <p className="text-base md:text-lg font-light opacity-80 border-l-2 pl-4 leading-snug" style={{ borderColor: service.color }}>{service.details?.tagline}</p>
-                    </div>
-
-                    <div className="relative z-10 mt-8 md:mt-12">
-                        <h4 className="text-xs font-bold uppercase tracking-widest opacity-50 mb-4">Key Features</h4>
-                        <ul className="space-y-3">
-                            {service.details?.features.map((feature, i) => (
-                                <li key={i} className="flex items-center gap-3 text-sm font-medium">
-                                    <CheckCircle2 size={16} style={{ color: service.color }} />
-                                    {feature}
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                </div>
-
-                {/* Right Side - Detailed Content */}
-                <div className="w-full md:w-3/5 p-6 pt-0 pb-32 md:p-12 bg-black/20 flex flex-col justify-start md:justify-center h-auto">
-                    <div className="space-y-4 md:space-y-8">
-                        <div>
-                            <h3 className="text-xl font-bold text-white mb-3 flex items-center gap-3">
-                                <span className="p-1 rounded bg-red-500/10 text-red-400"><X size={16} /></span>
-                                The Challenge
-                            </h3>
-                            <p className="text-slate-400 leading-relaxed text-sm md:text-base">
-                                {service.details?.challenge}
-                            </p>
-                        </div>
-                        <div>
-                            <h3 className="text-xl font-bold text-white mb-3 flex items-center gap-3">
-                                <span className="p-1 rounded bg-green-500/10 text-green-400"><CheckCircle2 size={16} /></span>
-                                The Solution
-                            </h3>
-                            <p className="text-slate-300 leading-relaxed text-sm md:text-base">
-                                {service.details?.solution}
-                            </p>
-                        </div>
-                    </div>
-
-                    <div className="mt-6 md:mt-12 pt-8 border-t border-white/5">
-                        <a
-                            href="https://calendly.com/sumanixtechnologies/30min"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="bg-white text-black font-bold py-4 px-8 rounded-xl hover:bg-cyan-400 transition-colors w-full flex items-center justify-center gap-3 uppercase tracking-wider text-sm"
-                        >
-                            Start Project <ChevronRight size={18} />
-                        </a>
-                    </div>
-                    {/* Massive spacer to force scroll */}
-                    <div className="h-40 w-full shrink-0 md:hidden" />
-                </div>
             </motion.div>
         </motion.div>
     );
@@ -329,9 +335,10 @@ const TrustBuilder = () => {
                             key={i}
                             initial={{ opacity: 0, y: 50 }}
                             whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ delay: i * 0.1 }}
+                            viewport={{ once: true, margin: "-50px" }}
+                            transition={{ delay: i * 0.1, duration: 0.5 }}
                             whileHover={{ y: -10, scale: 1.02 }}
-                            className="group relative p-8 rounded-3xl overflow-hidden backdrop-blur-md border border-white/5 bg-gradient-to-br from-white/5 to-white/0 hover:border-cyan-500/50 transition-all duration-500"
+                            className="group relative p-8 rounded-3xl overflow-hidden backdrop-blur-md border border-white/5 bg-gradient-to-br from-white/5 to-white/0 hover:border-cyan-500/50 transition-colors duration-500"
                         >
                             {/* Hover Glow Effect */}
                             <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/10 to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
